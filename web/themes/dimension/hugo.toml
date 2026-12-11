@@ -1,0 +1,5 @@
+# Theme defaults, merged into the site's [params].
+# Note: disableKinds and cascade are not taken from a theme's config;
+# copy them into your site's hugo.toml (see README.md).
+[params]
+  logoIcon = "fa-gem"

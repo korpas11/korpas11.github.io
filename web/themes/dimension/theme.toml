@@ -1,0 +1,17 @@
+name = "Dimension"
+license = "CC BY 3.0"
+licenselink = "https://html5up.net/license"
+description = "A one-page site with pop-up panels, ported from the Dimension template by HTML5 UP."
+homepage = "https://github.com/korpas11/korpas11.github.io"
+tags = ["one-page", "personal", "landing", "dark", "responsive"]
+features = ["single page", "pop-up panels", "font awesome icons"]
+min_version = "0.158.0"
+
+[author]
+  name = "korpas11"
+  homepage = "https://github.com/korpas11"
+
+[original]
+  author = "AJ (HTML5 UP)"
+  homepage = "https://html5up.net"
+  repo = "https://html5up.net/dimension"

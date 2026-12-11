@@ -1,0 +1,8 @@
+<!-- {{ .Title }} -->
+							<article id="{{ .File.ContentBaseName }}">
+								<h2 class="major">{{ .Title }}</h2>
+								{{- with .Params.image }}
+								<span class="image main"><img src="{{ . | relURL }}" alt="{{ $.Params.imageAlt }}" /></span>
+								{{- end }}
+								{{ .Content }}
+							</article>

@@ -1,0 +1,32 @@
+baseURL = "https://example.org/"
+locale = "en"
+title = "Dimension"
+theme = "dimension"
+themesDir = "../.."
+
+disableKinds = ["taxonomy", "term", "section", "rss", "sitemap"]
+
+[[cascade]]
+  [cascade.build]
+    render = "never"
+    list = "always"
+  [cascade.target]
+    kind = "page"
+
+[params]
+  description = "A fully responsive site template designed by [HTML5 UP](https://html5up.net) and released for free under the [Creative Commons](https://html5up.net/license) license."
+  logoIcon = "fa-gem"
+  copyright = "&copy; Untitled"
+
+  [[params.social]]
+    name = "Twitter"
+    icon = "brands fa-twitter"
+    url = "#"
+  [[params.social]]
+    name = "Instagram"
+    icon = "brands fa-instagram"
+    url = "#"
+  [[params.social]]
+    name = "GitHub"
+    icon = "brands fa-github"
+    url = "#"

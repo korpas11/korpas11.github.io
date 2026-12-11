@@ -1,0 +1,13 @@
+{{- /*
+	A button (or row of buttons) in the Dimension style.
+
+	{{< button href="/recipes/" label="Open the recipes" icon="solid fa-utensils" primary="true" >}}
+
+	icon: Font Awesome classes without "icon", e.g. "solid fa-download" or "brands fa-github".
+*/ -}}
+{{- $class := slice "button" -}}
+{{- if eq (.Get "primary") "true" }}{{ $class = $class | append "primary" }}{{ end -}}
+{{- with .Get "icon" }}{{ $class = $class | append "icon" . }}{{ end -}}
+<ul class="actions">
+	<li><a href="{{ .Get "href" }}" class="{{ delimit $class " " }}">{{ .Get "label" }}</a></li>
+</ul>

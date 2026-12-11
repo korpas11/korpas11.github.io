@@ -1,0 +1,26 @@
+baseURL = "https://korpas11.github.io/"
+locale = "en"
+title = "korpas11"
+theme = "dimension"
+
+# Everything lives on the home page.
+disableKinds = ["taxonomy", "term", "section", "rss", "sitemap"]
+
+# Content pages are panels on the home page; don't render them on their own.
+[[cascade]]
+  [cascade.build]
+    render = "never"
+    list = "always"
+  [cascade.target]
+    kind = "page"
+
+[params]
+  description = "A small corner of the web: recipes and other bits and pieces."
+  logoIcon = "fa-gem"
+  background = "images/bg.jpg"
+  copyright = "&copy; korpas11"
+
+  [[params.social]]
+    name = "GitHub"
+    icon = "brands fa-github"
+    url = "https://github.com/korpas11"

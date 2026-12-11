@@ -1,0 +1,24 @@
+{{ define "main" }}
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				{{ partial "header.html" . }}
+
+				<!-- Main -->
+					<div id="main">
+						{{- range site.RegularPages.ByWeight }}
+						{{- if not .Params.link }}
+
+						{{ partial "article.html" . }}
+						{{- end }}
+						{{- end }}
+
+					</div>
+
+				{{ partial "footer.html" . }}
+
+			</div>
+
+		<!-- BG -->
+			<div id="bg"></div>
+{{ end }}

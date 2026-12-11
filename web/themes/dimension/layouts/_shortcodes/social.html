@@ -1,0 +1,13 @@
+{{- /*
+	Row of social icons, from site.Params.social:
+
+	[[params.social]]
+	  name = "GitHub"
+	  icon = "brands fa-github"
+	  url  = "https://github.com/you"
+*/ -}}
+<ul class="icons">
+	{{- range site.Params.social }}
+	<li><a href="{{ .url }}" class="icon {{ .icon }}"><span class="label">{{ .name }}</span></a></li>
+	{{- end }}
+</ul>

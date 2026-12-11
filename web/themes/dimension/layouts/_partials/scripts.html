@@ -1,0 +1,6 @@
+{{- $js := slice -}}
+{{- range slice "jquery.min.js" "browser.min.js" "breakpoints.min.js" "util.js" "main.js" -}}
+	{{- $js = $js | append (resources.Get (printf "js/%s" .)) -}}
+{{- end -}}
+{{- $bundle := $js | resources.Concat "js/bundle.js" | minify | fingerprint }}
+		<script src="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}"></script>

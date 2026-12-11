@@ -1,0 +1,14 @@
+<title>{{ site.Title }}</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		{{- with site.Params.description }}
+		<meta name="description" content="{{ . | plainify }}" />
+		{{- end }}
+		{{- $css := resources.Get "css/main.css" | fingerprint }}
+		<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+		{{- with site.Params.background }}
+		<style>#bg:after { background-image: url("{{ . | relURL }}"); }</style>
+		{{- end }}
+		{{- $noscript := resources.Get "css/noscript.css" | fingerprint }}
+		<noscript><link rel="stylesheet" href="{{ $noscript.RelPermalink }}" integrity="{{ $noscript.Data.Integrity }}" /></noscript>
+		{{- partial "head-extra.html" . }}
