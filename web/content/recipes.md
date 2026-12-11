@@ -1,6 +1,6 @@
 ---
 title: Recipes
-weight: 10
+weight: 30
 ---
 
 A collection of mostly plant-based recipes I cook regularly: soups, curries,

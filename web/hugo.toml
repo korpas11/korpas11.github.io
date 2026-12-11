@@ -17,10 +17,15 @@ disableKinds = ["taxonomy", "term", "section", "rss", "sitemap"]
 [params]
   description = "A small corner of the web: recipes and other bits and pieces."
   logoIcon = "fa-gem"
-  background = "images/bg.jpg"
+  background = "images/milky-way-from-wallpaper.dog-20386352.jpg"
   copyright = "&copy; korpas11"
 
   [[params.social]]
     name = "GitHub"
     icon = "brands fa-github"
     url = "https://github.com/korpas11"
+
+  [[params.social]]
+    name = "Email"
+    icon = "solid fa-envelope"
+    url = "mailto:korpas11@67hit.com"
