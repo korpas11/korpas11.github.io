@@ -88,8 +88,14 @@ link: https://example.com/blog/
   favicons, analytics and so on.
 - `assets/css/main.css` is the template's compiled stylesheet, used as is. The Sass
   sources it was built from are in `assets/sass/` for reference; they aren't compiled.
-  The only change from the original is that image paths are `../images/` instead of
-  `../../images/`, because the CSS is served from `/css/`.
+  It differs from the original in two ways:
+  - Image paths are `../images/` instead of `../../images/`, because the CSS is
+    served from `/css/`.
+  - The `@import url(fontawesome-all.min.css);` line is removed. Hugo only publishes
+    assets a template asks for, so the import pointed to a file that wasn't there
+    and no icons showed. `head.html` now loads `fontawesome-all.min.css` as a
+    separate stylesheet. (`assets/sass/main.scss` still has the import; drop it if
+    you ever compile the Sass.)
 
 ## Credits and license
 

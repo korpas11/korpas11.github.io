@@ -4,6 +4,8 @@
 		{{- with site.Params.description }}
 		<meta name="description" content="{{ . | plainify }}" />
 		{{- end }}
+		{{- $fa := resources.Get "css/fontawesome-all.min.css" | fingerprint }}
+		<link rel="stylesheet" href="{{ $fa.RelPermalink }}" integrity="{{ $fa.Data.Integrity }}" />
 		{{- $css := resources.Get "css/main.css" | fingerprint }}
 		<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
 		{{- with site.Params.background }}
