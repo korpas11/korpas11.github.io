@@ -17,7 +17,7 @@ disableKinds = ["taxonomy", "term", "section", "rss", "sitemap"]
 [params]
   description = "A small corner of the web: recipes and other bits and pieces."
   logoIcon = "fa-gem"
-  background = "images/milky-way-from-wallpaper.dog-20386352.jpg"
+  background = "images/anton-lecock--EJEaytR9fw-unsplash-2400x1800.jpg"
   copyright = "&copy; korpas11"
 
   [[params.social]]
