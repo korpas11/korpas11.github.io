@@ -96,6 +96,12 @@ link: https://example.com/blog/
     and no icons showed. `head.html` now loads `fontawesome-all.min.css` as a
     separate stylesheet. (`assets/sass/main.scss` still has the import; drop it if
     you ever compile the Sass.)
+- `assets/js/main.js` differs from the original in how panels use the browser
+  history. Opening a panel still adds one history entry, so Back closes it. But
+  closing a panel (Close button, clicking outside, Esc) now steps back over that
+  entry instead of adding another. Once the panels are closed, one press of Back
+  leaves the site, however many panels were opened. If the page was loaded at a
+  panel's link (`/#name`), closing just removes the hash without adding an entry.
 
 ## Credits and license
 

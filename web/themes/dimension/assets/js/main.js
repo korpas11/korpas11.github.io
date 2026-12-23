@@ -286,6 +286,26 @@
 
 			};
 
+			// Site override: close an article without adding a history entry.
+			// If the article was opened by navigating within the page (its
+			// history entry is marked, see the hashchange handler), step back
+			// over that entry so the history is left as it was before opening.
+			// Otherwise (e.g. the site was loaded directly at #recipes), just
+			// strip the hash from the current entry.
+			$main._close = function() {
+
+				if (!$body.hasClass('is-article-visible'))
+					return;
+
+				if (history.state && history.state.dimensionArticle)
+					history.back(); // fires hashchange, which hides the article
+				else {
+					history.replaceState(null, '', location.pathname + location.search);
+					$main._hide();
+				}
+
+			};
+
 		// Articles.
 			$main_articles.each(function() {
 
@@ -295,7 +315,7 @@
 					$('<div class="close">Close</div>')
 						.appendTo($this)
 						.on('click', function() {
-							location.hash = '';
+							$main._close();
 						});
 
 				// Prevent clicks from inside article from bubbling.
@@ -309,8 +329,7 @@
 			$body.on('click', function(event) {
 
 				// Article visible? Hide.
-					if ($body.hasClass('is-article-visible'))
-						$main._hide(true);
+					$main._close();
 
 			});
 
@@ -321,8 +340,7 @@
 					case 27:
 
 						// Article visible? Hide.
-							if ($body.hasClass('is-article-visible'))
-								$main._hide(true);
+							$main._close();
 
 						break;
 
@@ -354,6 +372,10 @@
 						// Prevent default.
 							event.preventDefault();
 							event.stopPropagation();
+
+						// Site override: mark this history entry as one opened
+						// within the page, so closing can step back over it.
+							history.replaceState({ dimensionArticle: true }, '');
 
 						// Show article.
 							$main._show(location.hash.substr(1));
